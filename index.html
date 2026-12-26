@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planora Studio website</title>
+<meta name="claude:search" content="One-page website for a floor plan design studio serving Australia. Visitors turn an interactive 3D house, raise it from a 2D plan, move the sun, compare four concept projects in 2D and 3D, and fill in a two-step quote form. White and yellow with frosted glass panels. Also a landing page, agency site or portfolio.">
+<meta name="description" content="Professional 2D and 3D floor plans, CAD drafting and space planning for residential and commercial properties across Australia.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#ffc60a;--y2:#fff3c4;--ink:#16150f;--mid:#5b584d;--line:#e6e3d8;--off:#faf9f5;--glass:rgba(255,255,255,.62);--head:Outfit,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--pad:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.06;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5vw,72px)}h2{font-size:clamp(32px,4vw,54px)}h3{font-size:23px;line-height:1.2;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}img{max-width:100%;display:block}a{color:inherit}ul{margin:0;padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+section{padding:clamp(72px,9vw,136px) var(--pad)}
+.in{max-width:1280px;margin-inline:auto}
+.lead{color:var(--mid);font-size:18px;max-width:58ch}
+.top{display:grid;gap:18px;margin-bottom:clamp(32px,4vw,56px)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.85);box-shadow:0 18px 50px -18px rgba(96,72,0,.28)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;border:0;background:var(--y);font:600 16.5px var(--head);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:#ffd645;transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#36342a}
+.btn.line{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.line:hover{background:var(--y2)}
+
+header{position:fixed;z-index:20;inset:14px 0 auto;padding:0 max(3vw,12px);pointer-events:none}
+header .glass{pointer-events:auto;max-width:1340px;margin:auto;border-radius:16px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 20px}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px var(--head);letter-spacing:-.02em;text-decoration:none;margin-right:auto;min-height:44px}
+header .sm{display:none}
+nav{display:flex}nav a{padding:10px 13px;border-radius:8px;text-decoration:none;font-weight:500;font-size:15.5px}nav a:hover{background:var(--y2)}
+#burger{display:none;width:46px;height:46px;border:0;border-radius:8px;background:none;cursor:pointer}
+#burger svg{display:block;margin:auto}
+
+#home{position:relative;padding-top:0;padding-bottom:0;min-height:min(100svh,940px);display:grid;align-items:center;overflow:clip;background:radial-gradient(38vw 38vw at 74% 48%,#ffd23c 0,#ffdf73 28%,rgba(255,236,170,.55) 55%,rgba(255,255,255,0) 78%),#fff}
+#home .in{width:100%;pointer-events:none}
+.pitch{position:relative;z-index:3;width:min(520px,42%);display:grid;gap:24px;padding:110px 0 60px}
+.pitch a{pointer-events:auto}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+#stage{position:absolute;inset:0 0 0 36%;z-index:1;cursor:grab;touch-action:pan-y}
+#stage:active{cursor:grabbing}
+#stage canvas,#stage img{position:absolute;inset:0;width:100%;height:100%}
+#stage img{object-fit:contain;padding:90px 3% 120px}
+.tag{position:absolute;left:0;top:0;z-index:2;padding:7px 13px;border-radius:10px;font:600 14.5px/1.25 var(--head);white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.tag span{display:block;font:400 13px var(--mono);color:var(--mid)}
+.dock{position:absolute;z-index:3;right:var(--pad);bottom:28px;width:min(560px,56vw);border-radius:16px;padding:14px 20px 12px;display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.dock label{font-weight:500;font-size:14.5px;display:flex;justify-content:space-between}.dock output{font-family:var(--mono);font-size:14px}
+.dock p{grid-column:1/-1;font-size:13.5px;color:var(--mid)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10.5px;border-radius:50%;background:var(--y);border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:21px;height:21px;border-radius:50%;background:var(--y);border:3px solid var(--ink)}
+
+.trust{border-block:1px solid var(--line);padding:26px var(--pad)}
+.trust ul{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 32px}
+.trust b{display:block;font:600 19px var(--head)}.trust li{font-size:15px;color:var(--mid);line-height:1.45}.trust b{color:var(--ink)}
+
+#about{background:radial-gradient(60vw 40vw at 100% 100%,#ffe27a,rgba(255,226,122,0)),var(--y)}
+#about .in{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,6vw,96px);align-items:center}
+#about .say{display:grid;gap:22px;justify-items:start}
+.who{border-radius:16px;padding:12px 28px;background:rgba(255,255,255,.72)}
+.who li{display:grid;grid-template-columns:1fr 1.5fr;gap:18px;padding:17px 0;border-bottom:1px solid rgba(22,21,15,.13);align-items:baseline}.who li:last-child{border:0}
+.who b{font:600 19px var(--head)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -26px rgba(96,72,0,.45)}
+.card .pic{overflow:hidden;aspect-ratio:4/3;background:var(--off);border-bottom:1px solid var(--line)}.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.card:hover img{transform:scale(1.05)}
+.card div:last-child{padding:22px 24px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card p{color:var(--mid)}.card small{font-size:14.5px;line-height:1.55;flex:1}
+.card a{font:600 16px/44px var(--head);text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:5px}
+
+#process{background:var(--off)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.steps li{padding-right:26px}.steps img{aspect-ratio:4/3;object-fit:contain;width:100%}
+.rail{height:5px;background:var(--ink);margin:22px -26px 20px 0;position:relative}.rail::before{content:"";position:absolute;left:0;top:-8px;width:21px;height:21px;box-sizing:border-box;border:4px solid var(--ink);border-radius:50%;background:var(--y)}
+.steps li:last-child .rail{background:none;margin-right:0}
+.steps p{color:var(--mid);margin-top:8px}
+
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.tabs button{position:relative;border:2px solid transparent;border-radius:16px;background:var(--off);padding:10px 16px 14px;text-align:left;cursor:pointer;transition:background .25s}
+.tabs button:hover{background:var(--y2)}.tabs [aria-selected=true]{background:var(--y)!important}
+.tabs img{width:100%;aspect-ratio:3/2;object-fit:contain}.tabs b{display:block;font:600 18px/1.25 var(--head);margin-top:6px}.tabs span{font-size:14.5px}
+.proj{display:grid;grid-template-columns:1.12fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cmp{position:relative;background:#fff;display:grid;place-items:center;border-right:1px solid var(--line);padding:18px 18px 74px;touch-action:pan-y}
+.cmp div{position:relative;--x:50%;cursor:ew-resize;max-width:100%;user-select:none}
+.cmp div img{max-height:640px;width:auto;height:auto;pointer-events:none}.cmp div img+img{position:absolute;inset:0;width:100%;height:100%;max-height:none;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--ink)}
+.cmp i::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:4px solid var(--ink);background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316150f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat;box-sizing:border-box}
+.cmp label{position:absolute;inset:auto 22px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;font-weight:500;font-size:15px}
+.info{padding:clamp(22px,3vw,42px);display:grid;gap:20px;align-content:start}
+.info mark{justify-self:start;background:var(--y2);color:var(--ink);border-radius:8px;padding:4px 11px;font-size:14px;font-weight:500}
+.info h3{font-size:clamp(26px,2.6vw,36px)}.info dl{margin:0;display:grid;gap:14px}.info dt{font:600 16.5px var(--head)}.info dd{margin:2px 0 0;color:var(--mid)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;font-family:var(--mono);font-size:15px}
+
+#why{background:var(--y2)}
+#why .in{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,90px)}
+#why .top{align-content:start;margin:0;justify-items:start}#why .top img{margin-top:14px;filter:none}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.why li{padding:26px 0;border-top:2px solid var(--ink)}.why p{color:var(--mid);margin-top:8px}
+
+#vision{position:relative;min-height:760px;display:grid;align-items:end;background:#fff url(img/office-iso.webp) 50% 20%/min(1500px,150vw) no-repeat;padding-top:300px}
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.vm div{border-radius:16px;padding:clamp(24px,3vw,44px);display:grid;gap:16px;align-content:start}.vm p{font:500 clamp(19px,1.7vw,23px)/1.42 var(--head)}.vm h2{font-size:clamp(28px,3vw,40px)}
+.vals{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.vals li{border-radius:10px;padding:9px 16px;font:600 16px var(--head)}
+
+#faq .in{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,6vw,90px)}#faq .top{align-content:start}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:68px;font:600 19px/1.3 var(--head);padding:12px 0}
+summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:30px;height:30px;border-radius:8px;background:linear-gradient(var(--ink) 0 0) center/14px 2.5px no-repeat,linear-gradient(var(--ink) 0 0) center/2.5px 14px no-repeat,var(--y)}
+details[open] summary::after{background:linear-gradient(var(--ink) 0 0) center/14px 2.5px no-repeat,var(--y)}
+details p{color:var(--mid);padding:0 50px 24px 0;max-width:68ch}
+
+#contact{background:radial-gradient(50vw 50vw at 0 100%,#ffe68c,rgba(255,230,140,0)),var(--y)}
+#contact .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,80px);align-items:start}
+.ask{display:grid;gap:22px}.ask>p{font-size:18px}
+.offer{border-radius:16px;padding:24px 26px;display:grid;gap:8px;background:rgba(255,255,255,.55)}
+form,.done{background:#fff;border-radius:16px;padding:clamp(22px,3vw,40px);box-shadow:0 40px 80px -40px rgba(96,72,0,.6)}
+form h3,.done h3{font-size:28px}form>p,.done p{color:var(--mid);margin-top:8px}
+.prog{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 24px;font-size:14.5px;font-weight:500}
+.prog span{border-top:5px solid var(--line);padding-top:8px;color:var(--mid)}.prog .on{border-color:var(--y);color:var(--ink)}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}fieldset[hidden]{display:none}
+.f{display:grid;gap:6px;align-content:start}.wide{grid-column:1/-1}.f>label,.f>b{font-weight:500;font-size:15px}.f small{color:var(--mid);font-size:14px}
+.f input:not([type=checkbox],[type=radio]),select,textarea{width:100%;min-height:50px;border:1.5px solid #8f8b7c;border-radius:8px;background:#fff;padding:11px 14px;font-size:16px}
+.f input[type=file]{padding:10px;border-style:dashed;background:var(--off)}textarea{resize:vertical;min-height:110px}
+.f :user-invalid,.bad{border-color:#b3261e!important}.err{color:#b3261e;font-size:15px;font-weight:500}.err:empty{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;cursor:pointer}.chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #8f8b7c;border-radius:8px;font-size:15.5px}.chips :checked+span{background:var(--y);border-color:var(--ink);font-weight:500}.chips :focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.ok{display:flex;gap:12px;font-size:15px;align-items:flex-start}.ok input{flex:none;width:24px;height:24px;accent-color:var(--ink);margin:0}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row .dark{flex:1}
+.done pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--off);border-radius:12px;padding:18px;font:14px/1.6 var(--mono)}
+
+footer{padding:64px var(--pad) 36px}
+footer .in{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}footer .logo{font-size:30px}footer p{color:var(--mid);max-width:46ch}
+footer li a{display:inline-flex;min-height:40px;align-items:center;text-decoration:none}footer li a:hover{text-decoration:underline}
+footer .end{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;font-size:14.5px;max-width:none}
+
+@media(max-width:1020px){
+nav{display:none;position:absolute;top:70px;left:max(3vw,12px);right:max(3vw,12px);flex-direction:column;background:#fff;border-radius:16px;padding:12px;box-shadow:0 24px 60px -16px rgba(96,72,0,.4)}nav.open{display:flex}nav a{padding:13px 14px;font-size:18px}
+#burger{display:block}
+#home{display:block;min-height:0;padding-bottom:30px;background:radial-gradient(90vw 80vw at 50% 78%,#ffd23c 0,#ffdf73 35%,rgba(255,236,170,.5) 65%,rgba(255,255,255,0) 95%),#fff}
+.pitch{width:auto;max-width:620px;padding:112px 0 0;gap:18px}
+#stage{position:relative;inset:auto;margin:0 calc(-1*var(--pad));height:min(92vw,620px)}#stage img{padding:12px}
+.dock{position:relative;right:auto;bottom:auto;width:100%}
+.trust ul,.cards,.steps{grid-template-columns:1fr 1fr}.steps li{padding:0 20px 34px 0}.rail{margin-right:-20px}.steps li:nth-child(2) .rail{margin-right:0}
+#about .in,#why .in,#faq .in,#contact .in,.proj{grid-template-columns:minmax(0,1fr)}.cmp{border-right:0;border-bottom:1px solid var(--line)}
+#why .top img{max-width:min(520px,100%)}#vision{min-height:0;padding-top:58vw;background-size:120vw;background-position:50% 20px}}
+@media(max-width:620px){
+.cards,.vm,.why,fieldset{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:1fr 1fr}.tabs button{padding:8px 12px 12px}
+.trust ul{gap:18px}.trust b{font-size:17px}.trust li{font-size:14px}
+.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 38px}.rail,.steps li .rail{display:none}.steps h3{margin-top:14px}
+.who{padding:6px 20px}.who li{grid-template-columns:1fr;gap:2px}
+header .lg{display:none}header .sm{display:inline}header .btn{white-space:nowrap;padding:0 15px;min-height:46px;font-size:15px}header .glass{padding-left:14px}.logo{font-size:18px;gap:8px}
+.dock{padding:12px 16px;gap:4px 20px}.tag.x{display:none}.cta .btn{flex:1;padding:0 12px;white-space:nowrap}.logo{white-space:nowrap}footer .in{grid-template-columns:1fr 1fr}footer .in>div:first-child{grid-column:1/-1}details p{padding-right:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="glass">
+  <a class="logo" href="#home"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#ffc60a"/><path d="M6 22V6h16v16h-7M6 14h7M17 6v8" fill="none" stroke="#16150f" stroke-width="2.6"/></svg>Planora Studio</a>
+  <nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#work">Our work</a><a href="#about">About us</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#contact"><span class="lg">Get a free quote</span><span class="sm">Free quote</span></a>
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="22" height="16" stroke="#16150f" stroke-width="2.6" stroke-linecap="round"><path d="M2 3h18M2 13h18"/></svg></button>
+</div></header>
+
+<main>
+<section id="home">
+  <div class="in"><div class="pitch">
+    <h1>Every space has a plan. Let’s make yours better.</h1>
+    <p class="lead">Professional 2D and 3D floor plans and space planning for homes, workplaces and property listings across Australia.</p>
+    <div class="cta"><a class="btn dark" href="#contact">Get a free quote</a><a class="btn line" href="#work">Explore our work</a></div>
+  </div></div>
+  <div id="stage" role="img" aria-label="3D cutaway model of a four-bedroom Australian home with alfresco, pool and garage"><img id="still" src="img/villa-iso.webp" alt=""></div>
+  <div class="dock glass" id="dock" hidden>
+    <div><label for="lift">Plan to model <output id="liftOut">3D</output></label><input type="range" id="lift" min="0" max="100" value="100"></div>
+    <div><label for="hour">Sun <output id="hourOut">10:00 am</output></label><input type="range" id="hour" min="6.5" max="17.5" step=".25" value="10"></div>
+    <p>Our sun sits in the north. Slide through the day to see where it lands, and drag the house to turn it.</p>
+  </div>
+</section>
+
+<div class="trust"><ul class="in">
+  <li><b>Residential</b>Homes, units, townhouses and granny flats</li>
+  <li><b>Commercial</b>Offices, shops and fitouts</li>
+  <li><b>Real estate</b>Plans ready for listings and brochures</li>
+  <li><b>Architectural drafting</b>Metric CAD files, dimensioned in millimetres</li>
+</ul></div>
+
+<section id="about"><div class="in">
+  <div class="say"><h2>Designing better spaces starts with better planning.</h2>
+    <p>We are a dedicated floor plan design studio focused on creating intelligent, functional and visually refined space planning solutions.</p>
+    <p>From homes and apartments to commercial spaces and real estate projects, we help people and businesses turn concepts into professional floor plans. Design thinking, technical precision and creative visualisation make every space easier to understand, and every project easier to explain.</p>
+    <a class="btn dark" href="#process">Discover our approach</a></div>
+  <ul class="who glass" id="who" aria-label="Who we work with"></ul>
+</div></section>
+
+<section id="services"><div class="in">
+  <div class="top"><h2>Everything you need to visualise your space.</h2><p class="lead">From initial concepts to presentation-ready drawings, we provide complete floor plan design solutions.</p></div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section id="process"><div class="in">
+  <div class="top"><h2>From your idea to a professional floor plan.</h2><p class="lead">One apartment, followed from a rough sketch to the finished model.</p></div>
+  <ol class="steps" id="steps" style="margin:0;padding:0;list-style:none"></ol>
+</div></section>
+
+<section id="work"><div class="in">
+  <div class="top"><h2>Four spaces, drawn flat and built up.</h2><p class="lead">These are concept projects we designed to show how we work. Pick one, then drag the handle to move between the drawing and the model.</p></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Projects"></div>
+  <div class="proj" id="proj" role="tabpanel" tabindex="-1"></div>
+</div></section>
+
+<section id="why"><div class="in">
+  <div class="top"><h2>More than drawings. We create better spatial experiences.</h2><a class="btn dark" href="#contact">Get a free consultation</a><img src="img/cottage-iso.webp" alt="3D model of a three-bedroom weatherboard cottage" loading="lazy"></div>
+  <ul class="why" id="whyl"></ul>
+</div></section>
+
+<section id="vision"><div class="in" style="width:100%">
+  <div class="vm">
+    <div class="glass"><h2>Our vision</h2><p>To redefine how people visualise and plan spaces by making professional floor plan design accessible, functional and inspiring.</p></div>
+    <div class="glass"><h2>Our mission</h2><p>To combine technical accuracy, creative thinking and modern visualisation in floor plans that make every space easier to understand and every project more successful.</p></div>
+  </div>
+  <ul class="vals" aria-label="Our values"><li class="glass">Precision</li><li class="glass">Creativity</li><li class="glass">Functionality</li><li class="glass">Innovation</li><li class="glass">Client satisfaction</li><li class="glass">Timely delivery</li></ul>
+</div></section>
+
+<section id="faq"><div class="in">
+  <div class="top"><h2>Questions, answered.</h2><p class="lead">Something else on your mind? <a href="#contact">Ask us in the project form.</a></p></div>
+  <div id="faqs"></div>
+</div></section>
+
+<section id="contact"><div class="in">
+  <div class="ask"><h2>Have a space in mind? Let’s plan it together.</h2>
+    <p>Tell us about your project. Whether it’s a home, apartment, office or commercial property, let’s turn your ideas into a professional floor plan.</p>
+    <div class="offer glass"><h3>Get your first floor plan reviewed for free</h3><p>Attach an existing sketch or layout and we’ll reply with a short list of suggested improvements. It’s an initial assessment, not a finished design.</p></div>
+    <div class="offer glass"><h3>What the free consultation covers</h3><p>A conversation about your brief, measurements and timing, followed by a customised quote. Design work starts once you approve the quote.</p></div>
+  </div>
+  <div>
+  <form id="form" novalidate>
+    <h3>Let’s discuss your project</h3><p>Share a few details and our team will get back to you with the next steps.</p>
+    <div class="prog" aria-hidden="true"><span id="pg1" class="on">You and your project</span><span id="pg2">Scope and files</span></div>
+    <fieldset id="s1"><legend hidden>You and your project</legend>
+      <div class="f"><label for="name">Full name</label><input id="name" autocomplete="name" required></div>
+      <div class="f"><label for="biz">Business name (optional)</label><input id="biz" autocomplete="organization"></div>
+      <div class="f"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="phone">WhatsApp or phone</label><input id="phone" type="tel" autocomplete="tel" placeholder="04xx xxx xxx" required></div>
+      <div class="f"><label for="country">Country</label><select id="country"><option>Australia<option>New Zealand<option>United Kingdom<option>United States<option>Other</select></div>
+      <div class="f" id="stateF"><label for="state">State or territory</label><select id="state"><option value="">Choose one<option>NSW<option>VIC<option>QLD<option>WA<option>SA<option>TAS<option>ACT<option>NT</select></div>
+      <div class="f wide" role="group" aria-labelledby="tl"><b id="tl">Project type</b><div class="chips" id="types"></div></div>
+      <p class="err wide" id="e1" role="alert"></p>
+      <button class="btn dark wide" type="submit">Next: scope and files</button>
+    </fieldset>
+    <fieldset id="s2" hidden><legend hidden>Scope and files</legend>
+      <div class="f wide" role="group" aria-labelledby="sl"><b id="sl">What do you need? Choose any that apply</b><div class="chips" id="svcs"></div></div>
+      <div class="f"><label for="size">Property size</label><select id="size"><option value="">Choose one<option>Under 100 m²<option>100 to 200 m²<option>200 to 350 m²<option>350 to 600 m²<option>Over 600 m²<option>Not sure yet</select></div>
+      <div class="f"><label for="time">Expected timeline</label><select id="time"><option value="">Choose one<option>As soon as possible<option>Within 2 weeks<option>Within a month<option>1 to 3 months<option>Just exploring</select></div>
+      <div class="f wide"><label for="desc">Project description</label><textarea id="desc" placeholder="Rooms, measurements, what works now and what doesn’t"></textarea></div>
+      <div class="f wide"><label for="files">Reference files</label><input id="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg"><small>PDF, JPG, PNG or DWG, up to 20 MB each</small></div>
+      <div class="f wide"><label for="budget">Budget (Australian dollars)</label><select id="budget"><option value="">Choose one<option>Under $150<option>$150 to $500<option>$500 to $1,000<option>$1,000 to $2,500<option>Over $2,500<option>Not sure yet</select></div>
+      <label class="ok wide" for="ok"><input type="checkbox" id="ok"><span>I agree to my details and drawings being used to prepare a reply to this enquiry.</span></label>
+      <p class="err wide" id="e2" role="alert"></p>
+      <div class="row wide"><button class="btn line" type="button" id="back">Back</button><button class="btn dark" type="submit">Get my free consultation</button></div>
+    </fieldset>
+  </form>
+  <div class="done" id="done" hidden tabindex="-1"></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <div><a class="logo" href="#home">Planora Studio</a><p>2D and 3D floor plans, CAD drafting and space planning. Working online with clients across Australia and overseas.</p></div>
+  <ul><li><a href="#services">Services</a><li><a href="#work">Our work</a><li><a href="#about">About us</a><li><a href="#process">Process</a></ul>
+  <ul id="reach"><li><a href="#faq">FAQ</a><li><a href="#contact">Start a project</a></ul>
+  <p class="end">© <span id="yr">2026</span> Planora Studio. Our plans are for concept, presentation and marketing use. Drawings for approval or construction must be prepared or checked by the appropriately licensed professional in your state or territory.</p>
+</div></footer>
+
+<script src="js/plans.js"></script>
+<script>
+// Add your real details here and they appear in the footer. WhatsApp number format: 61412345678
+const CONTACT = { email: '', phone: '', whatsapp: '' };
+{
+const $ = i => document.getElementById(i), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const html = (i, a, f) => $(i).innerHTML = a.map(f).join('');
+
+html('who', [['Builders','Residential plans your clients can read at a glance'],['Developers','A full set of plans across every lot or unit type'],['Architects','White-label CAD drafting when your team is at capacity'],['Interior designers','Furniture layouts in 2D and 3D'],['Agents','Listing plans that show buyers how a home flows'],['Homeowners','A better layout before you renovate or rebuild']], a => `<li><b>${a[0]}</b><span>${a[1]}</span></li>`);
+
+const SERV = [
+  ['2D floor plan design','2D Floor Plan','sv1','Dimensioned floor plan of an open kitchen, dining and living area','Clear, dimensioned plans that anyone can read, from a studio apartment to a full house.','Houses, apartments, villas, offices, commercial layouts and furniture placement'],
+  ['3D floor plan design','3D Floor Plan','sv2','3D furnished apartment model seen from above','Furnished cutaway models that show how a space will feel before it exists.','Furnished layouts, top-view renders, materials, furniture and interior views'],
+  ['Space planning','Space Planning','sv3','Top view of a living area with arrows showing how people move through it','We test how people move, sit, cook and store, then arrange the rooms around it.','Space use, room arrangement, furniture planning, circulation and layout improvement'],
+  ['CAD drafting and redrawing','CAD Drafting','sv4','A hand sketch of an apartment turning into a clean CAD drawing','Send a sketch, scan or old PDF and get back a clean, editable drawing.','Sketch to CAD, PDF to CAD, redrawing, dimensioning and technical clean-up'],
+  ['Real estate floor plan marketing','Real Estate Marketing Plans','sv5','A branded property listing sheet with a floor plan','Branded plans that help buyers picture themselves in the property.','Listing plans, branded graphics, brochures, presentation layouts and marketing visuals'],
+  ['Site and layout planning','Site Layout','sv6','Site plan showing a house, pool, driveway and boundaries','See how the building, driveway and garden sit together on the block.','Basic site layouts, plot presentation, parking, landscape and property layout drawings']];
+html('cards', SERV, s => `<article class="card"><div class="pic"><img src="img/${s[2]}.webp" width="1200" height="900" loading="lazy" alt="${s[3]}"></div><div><h3>${s[0]}</h3><p>${s[4]}</p><small>${s[5]}</small><a href="#contact" data-s="${s[1]}">Get a quote for this</a></div></article>`);
+
+html('steps', [['p1','Rough sketch of an apartment','Understand your requirements','You share the space, measurements, references and what you expect from the design.'],['p2','Dimensioned 2D plan of the same apartment','Planning and design','We develop the layout around function, proportion and efficient use of space.'],['p3','The plan with handwritten feedback notes','Review and refinement','You mark up the draft and we make the agreed revisions.'],['apt-iso','Finished 3D model of the apartment','Final delivery','You receive the agreed files in the formats you need, such as PDF, DWG, JPG or PNG.']], s => `<li><img src="img/${s[0]}.webp" loading="lazy" alt="${s[1]}"><div class="rail"></div><h3>${s[2]}</h3><p>${s[3]}</p></li>`);
+
+const WORK = [
+  {k:'apt',s:[1300,1189],t:'Modern residential apartment',c:'Residential',f:['76 m²','2 bed','2 bath','Study'],o:'A two-bedroom apartment where every metre has to earn its place.',b:'Two bedrooms, a work-from-home space and a kitchen that opens to the living area.',h:'Limited floor area, with only one side facing the balcony and the light.',a:'Living sits at the balcony with the kitchen directly behind it, so the middle of the plan stays open. Bedrooms are on opposite sides for privacy.',d:'2D floor plan and 3D visualisation'},
+  {k:'villa',s:[1300,1259],t:'Luxury villa planning',c:'Luxury residential',f:['176 m²','4 bed','2 bath','Pool'],o:'A single-level family home built around a north-facing alfresco and pool.',b:'Four bedrooms, a study and generous entertaining space for indoor and outdoor living.',h:'Create a comfortable layout with both privacy and open space.',a:'Rooms are zoned as private, public and service. Living opens north to the alfresco, the main suite has its own wing, and the garage, laundry and bath share one side.',d:'Concept layout, 2D floor plan and 3D plan'},
+  {k:'office',s:[1300,938],t:'Commercial office layout',c:'Commercial',f:['198 m²','24 desks','2 meeting rooms','2 call rooms'],o:'A mid-size workplace with quiet rooms on one edge and shared desks in the middle.',b:'Space for a team of 24, client meetings and private calls, with a clear front door.',h:'Balance workstations, meeting areas and circulation.',a:'Visitors reach reception and the boardroom without crossing the workspace. Glazed rooms along the north wall pass daylight through to the desks.',d:'2D office plan and furniture layout'},
+  {k:'cottage',s:[1000,1423],t:'Real estate property visualisation',c:'Real estate',f:['117 m²','3 bed','1 bath','Deck'],o:'A weatherboard cottage prepared for a property listing.',b:'A plan that works on a listing page, in a printed brochure and on a phone.',h:'Make the layout easy for potential buyers to understand.',a:'Clean linework, large room names and simple sizes come first. The 3D view then shows the central hall leading to the living area and deck.',d:'Branded 2D floor plan and presentation graphics'}];
+html('tabs', WORK, (w, i) => `<button role="tab" id="t-${w.k}" aria-controls="proj" data-i="${i}"><img src="img/${w.k}-iso.webp" alt=""><b>${w.c}</b><span>${w.t}</span></button>`);
+const show = i => {
+  const w = WORK[i]; document.querySelectorAll('#tabs button').forEach((b, j) => { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; }); $('proj').setAttribute('aria-labelledby', 't-' + w.k);
+  $('proj').innerHTML = `<div class="cmp"><div id="cmp"><img src="img/${w.k}-2d.webp" width="${w.s[0]}" height="${w.s[1]}" alt="2D floor plan, ${w.t.toLowerCase()}"><img src="img/${w.k}-3d.webp" alt="3D top view of the same plan"><i></i></div><label for="mix">2D<input type="range" id="mix" min="0" max="100" value="50" aria-label="Compare the 2D drawing with the 3D model">3D</label></div>
+  <div class="info"><mark>Concept project</mark><h3>${w.t}</h3><p>${w.o}</p><div class="facts">${w.f.map(x => `<span>${x}</span>`).join('')}</div><dl>${[['Design brief',w.b],['Challenge',w.h],['Our approach',w.a],['Deliverables',w.d],['Outcome','A complete demonstration set. As a concept, it has no client results to report.']].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl><a class="btn" href="#contact" style="justify-self:start">Plan a space like this</a></div>`;
+  const box = $('cmp'), mix = $('mix'), set = v => { v = Math.max(0, Math.min(100, v)); box.style.setProperty('--x', v + '%'); mix.value = v; };
+  mix.oninput = () => set(+mix.value); const drag = e => { const r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  box.onpointerdown = e => { box.setPointerCapture(e.pointerId); drag(e); }; box.onpointermove = e => { if (box.hasPointerCapture(e.pointerId)) drag(e); };
+};
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); };
+$('tabs').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const i = (+document.activeElement.dataset.i + d + 4) % 4; show(i); $('tabs').children[i].focus(); };
+show(0);
+
+html('whyl', [['Detail-oriented design','Careful attention to dimensions, proportions and layout.'],['Functional planning','Spaces designed around practical requirements.'],['Visual clarity','Presentations that are easy to understand, even if you never read plans.'],['Flexible solutions','Residential and commercial work, one-off or recurring.'],['Reliable communication','Transparent project updates and structured revisions.'],['Client-focused delivery','Solutions shaped by your project objectives.']], w => `<li><h3>${w[0]}</h3><p>${w[1]}</p></li>`);
+
+html('faqs', [
+  ['What information do I need to provide to get a floor plan designed?','Send what you have: a sketch, old plan, photos or a list of rooms, plus overall measurements in metres or millimetres. Tell us what you want the space to do, and we’ll ask for anything missing.'],
+  ['Can you convert a hand-drawn sketch into a digital floor plan?','Yes. A clear photo or scan with the key measurements written on it is enough to start. We can also redraw PDFs and older plans.'],
+  ['Do you offer both 2D and 3D floor plans?','Yes, separately or together. When you order both, the model is built from the approved 2D plan so they always match.'],
+  ['Can you design residential and commercial floor plans?','Yes. We work on houses, apartments, townhouses, offices, shops and property listings.'],
+  ['Which file formats do you deliver?','PDF, JPG and PNG for viewing and marketing, and DWG for CAD work. The formats for your project are listed in the quote.'],
+  ['How long does a typical project take?','It depends on the size, the level of detail and how quickly feedback comes back. Your quote includes a delivery date before any work begins.'],
+  ['How many revisions are included?','The number of revision rounds is written into your quote, along with the cost of any extra rounds.'],
+  ['Do you work with international clients?','Yes. Australia is our main market, and we work online with clients in other countries too.'],
+  ['Can you work with architects and real estate companies on recurring projects?','Yes. We offer white-label drafting for architects and designers, and recurring packages for agencies, builders and developers.'],
+  ['Do you provide construction-ready architectural drawings?','No. Our drawings are for concept, presentation and marketing. Plans lodged for council approval, a complying development certificate or a building permit must be prepared or checked by the licensed professional your state or territory requires, such as an architect, building designer, engineer or certifier. We can hand them clean CAD files to work from.']
+], (q, i) => `<details${i ? '' : ' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`);
+
+// Navigation
+$('burger').onclick = () => $('burger').setAttribute('aria-expanded', $('nav').classList.toggle('open'));
+$('nav').onclick = () => { $('nav').classList.remove('open'); $('burger').setAttribute('aria-expanded', false); };
+$('yr').textContent = new Date().getFullYear();
+for (const [k, l, h] of [['email','','mailto:'],['phone','','tel:'],['whatsapp','WhatsApp +','https://wa.me/']]) if (CONTACT[k]) { const li = document.createElement('li'), a = li.appendChild(document.createElement('a')); a.href = h + CONTACT[k]; a.textContent = l + CONTACT[k]; $('reach').append(li); }
+
+// Enquiry form
+const TYPES = ['Residential','Apartment','Villa or house','Commercial','Office','Real estate','Other'], NEED = ['2D Floor Plan','3D Floor Plan','Space Planning','CAD Drafting','Floor Plan Redrawing','Real Estate Marketing Plans','Site Layout','Other'];
+html('types', TYPES, (t, i) => `<label><input type="radio" name="type" id="ty${i}" value="${t}"><span>${t}</span></label>`);
+html('svcs', NEED, (t, i) => `<label><input type="checkbox" id="sv${i}" value="${t}"><span>${t}</span></label>`);
+document.querySelectorAll('[data-s]').forEach(a => a.addEventListener('click', () => { const c = [...$('svcs').querySelectorAll('input')].find(x => x.value === a.dataset.s); if (c) c.checked = true; keep(); }));
+let step = 1; const val = i => $(i).value.trim(), picked = i => [...$(i).querySelectorAll(':checked')].map(x => x.value);
+const go = (n, focus = true) => { step = n; $('s1').hidden = n !== 1; $('s2').hidden = n !== 2; $('pg2').classList.toggle('on', n === 2); if (focus) { $(n === 1 ? 'name' : 'sv0').focus({ preventScroll: true }); $('form').scrollIntoView({ block: 'start' }); } keep(); };
+const state = () => $('stateF').hidden = $('country').value !== 'Australia';
+const fields = () => [...$('form').querySelectorAll('input:not([type=file]),select,textarea')];
+const keep = () => window.claude?.hot?.snapshot?.(() => ({ step, v: fields().map(e => [e.id, /checkbox|radio/.test(e.type) ? e.checked : e.value]) }));
+$('country').onchange = state; $('form').oninput = keep; $('back').onclick = () => go(1);
+$('form').onsubmit = e => {
+  e.preventDefault();
+  if (step === 1) {
+    const bad = ['name','email','phone'].filter(i => { const b = !val(i) || !$(i).checkValidity(); $(i).classList.toggle('bad', b); $(i).setAttribute('aria-invalid', b); return b; });
+    const what = { name: 'your full name', email: 'a valid email address', phone: 'a phone number' }, miss = bad.map(i => what[i]); if (!picked('types').length) miss.push('a project type');
+    $('e1').textContent = miss.length ? 'Please add ' + miss.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : ''; if (bad[0]) $(bad[0]).focus(); if (!miss.length) go(2); return;
+  }
+  const files = [...$('files').files], big = files.find(f => f.size > 20e6), odd = files.find(f => !/\.(pdf|jpe?g|png|dwg)$/i.test(f.name));
+  const m = !picked('svcs').length ? 'Please choose at least one service.' : odd ? odd.name + ' is not a PDF, JPG, PNG or DWG.' : big ? big.name + ' is larger than 20 MB.' : !$('ok').checked ? 'Please tick the box so we can use your details to reply.' : '';
+  $('e2').textContent = m; if (m) return;
+  // Connect your CRM, email service or WordPress form handler here, and show the success message only after it confirms.
+  const brief = [['Name',val('name')],['Business',val('biz')],['Email',val('email')],['Phone',val('phone')],['Location',[$('stateF').hidden ? '' : val('state'), val('country')].filter(Boolean).join(', ')],['Project type',picked('types')[0]],['Services',picked('svcs').join(', ')],['Size',val('size')],['Timeline',val('time')],['Budget',val('budget')],['Files',files.map(f => f.name).join(', ')],['Details',val('desc')]].filter(x => x[1]).map(x => x.join(': ')).join('\n');
+  $('done').innerHTML = '<h3></h3><p>This is a design preview, so nothing has been sent. Once the form is connected to an inbox, this brief will arrive there.</p><br><pre></pre><br><div class="row"><button class="btn" id="copy">Copy brief</button><button class="btn line" id="again">Start again</button></div>';
+  $('done').querySelector('h3').textContent = `Thanks, ${val('name').split(' ')[0]}. Your brief is ready.`; $('done').querySelector('pre').textContent = brief;
+  $('form').hidden = true; $('done').hidden = false; $('done').focus({ preventScroll: true }); $('done').scrollIntoView({ block: 'center' }); $('form').reset(); state(); step = 1; keep();
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText(brief); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Select the text to copy'; } };
+  $('again').onclick = () => { $('done').hidden = true; $('form').hidden = false; go(1); };
+};
+window.claude?.hot?.ready?.(d => { d?.v?.forEach(([i, v]) => { const e = $(i); if (e) typeof v === 'boolean' ? e.checked = v : e.value = v; }); state(); if (d?.step === 2) go(2, false); });
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/model.js"></script>
+<script src="js/hero.js"></script>
+</body>
+</html>
